@@ -146,9 +146,7 @@ button:hover {
    Floating Glass Theme Dropdown
 ------------------------------------ */
 #theme-dropdown {
-    position: fixed;
-    top: 20px;
-    right: 20px;
+    position: relative;
     z-index: 30;
 }
 

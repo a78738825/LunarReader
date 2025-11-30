@@ -3,69 +3,83 @@
 <head>
     <meta charset="UTF-8">
     <title>Lunar Reader</title>
+
+    <!-- CSS -->
     <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="/static/css/navbar.css">
     <link rel="stylesheet" href="/static/css/starbutton.css">
-    <link rel="stylesheet" href="/static/css/cursor_trial.css">
-    <link rel="stylesheet" href="/static/css/nebula_glow.css">
+    <link rel="stylesheet" href="/static/css/cursor-trail.css">
+    <link rel="stylesheet" href="/static/css/nebula-glow.css">
     <!-- <link rel="stylesheet" href="/static/css/parallax.css"> -->
 </head>
+
 <body>
 
-<canvas id="starfield"></canvas>
+<!-- ===================== NAVBAR ===================== -->
+<nav class="glass-navbar">
+    <div class="nav-left">
 
-<!-- Floating Glass Theme Dropdown -->
-<div id="theme-dropdown">
+        <!-- Cursor Trail Toggle (inside navbar now) -->
+        <label class="container cursor-toggle">
+            <input type="checkbox" id="cursor-trail-toggle"/>
+            <div class="checkbox-wrapper">
+                <div class="checkmark"></div>
+                <div class="nebula-glow"></div>
+                <div class="sparkle-container"></div>
+            </div>
+        </label>
 
-    <!-- Cursor Trail Toggle -->
-    <label class="cursor-toggle container">
-      <input type="checkbox" id="cursor-trail-toggle" />
-      <div class="checkbox-wrapper">
-        <div class="checkmark"></div>
-        <div class="nebula-glow"></div>
-        <div class="sparkle-container"></div>
-      </div>
-    </label>
+        <div id="theme-dropdown">
+          <!-- Animated Theme Button (from Uiverse, inside navbar) -->
+          <button id="theme-toggle-btn" class="star-btn">
+              Theme
+              <div class="star-1"><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.1L22 9.3l-5 4.8L18 21l-6-3.2L6 21l1-6.9-5-4.8 7.1-1.2z"/></svg></div>
+              <div class="star-2"><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.1L22 9.3l-5 4.8L18 21l-6-3.2L6 21l1-6.9-5-4.8 7.1-1.2z"/></svg></div>
+              <div class="star-3"><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.1L22 9.3l-5 4.8L18 21l-6-3.2L6 21l1-6.9-5-4.8z"/></svg></div>
+              <div class="star-4"><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.1L22 9.3l-5 4.8L18 21l-6-3.2L6 21l1-6.9-5-4.8z"/></svg></div>
+              <div class="star-5"><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.1L22 9.3l-5 4.8L18 21l-6-3.2L6 21l1-6.9-5-4.8z"/></svg></div>
+              <div class="star-6"><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.1L22 9.3l-5 4.8L18 21l-6-3.2L6 21l1-6.9-5-4.8z"/></svg></div>
+          </button>
 
-    <button id="theme-toggle-btn" class="star-btn">
-      Theme
-      <div class="star-1"><svg viewBox="0 0 24 24"><path class="fil0" d="M12 2l2.9 6.1L22 9.3l-5 4.8L18 21l-6-3.2L6 21l1-6.9-5-4.8 7.1-1.2z"/></svg></div>
-      <div class="star-2"><svg viewBox="0 0 24 24"><path class="fil0" d="M12 2l2.9 6.1L22 9.3l-5 4.8L18 21l-6-3.2L6 21l1-6.9-5-4.8 7.1-1.2z"/></svg></div>
-      <div class="star-3"><svg viewBox="0 0 24 24"><path class="fil0" d="M12 2l2.9 6.1L22 9.3l-5 4.8L18 21l-6-3.2L6 21l1-6.9-5-4.8 7.1-1.2z"/></svg></div>
-      <div class="star-4"><svg viewBox="0 0 24 24"><path class="fil0" d="M12 2l2.9 6.1L22 9.3l-5 4.8L18 21l-6-3.2L6 21l1-6.9-5-4.8 7.1-1.2z"/></svg></div>
-      <div class="star-5"><svg viewBox="0 0 24 24"><path class="fil0" d="M12 2l2.9 6.1L22 9.3l-5 4.8L18 21l-6-3.2L6 21l1-6.9-5-4.8 7.1-1.2z"/></svg></div>
-      <div class="star-6"><svg viewBox="0 0 24 24"><path class="fil0" d="M12 2l2.9 6.1L22 9.3l-5 4.8L18 21l-6-3.2L6 21l1-6.9-5-4.8 7.1-1.2z"/></svg></div>
-    </button>
+          <!-- Hidden Theme Menu -->
+          <div id="theme-menu">
+              <div class="theme-option" data-theme="theme-newmoon">New Moon</div>
+              <div class="theme-option" data-theme="theme-eclipse">Eclipse</div>
+              <div class="theme-option" data-theme="theme-dawn">Dawn</div>
+          </div>
+        </div>
 
-    <div id="theme-menu">
-        <div class="theme-option" data-theme="theme-newmoon">New Moon</div>
-        <div class="theme-option" data-theme="theme-eclipse">Eclipse</div>
-        <div class="theme-option" data-theme="theme-dawn">Dawn</div>
     </div>
-</div>
+
+    <div class="nav-right">
+        <button class="nav-btn">📚</button>
+        <button class="nav-btn">⚙️</button>
+    </div>
+</nav>
+
+<!-- ================================================== -->
+
+<canvas id="starfield"></canvas>
 
 <!-- Title -->
 <div class="title">🌙 Lunar Reading Prototype</div>
 
 <!-- Demo UI buttons -->
-<div style="position:absolute; top:60%; left:50%; transform:translateX(-50%); display:flex; gap:20px;">
+<div style="position:absolute; top:60%; left:50%; transform:translateX(-50%);
+            display:flex; gap:20px;">
     <button>Bookmark</button>
     <button>Next Chapter</button>
-    <!-- Floating Dust animation [5th in todo.md] -->
+
+    <!-- Floating Dust Toggle -->
     <button onclick="dustEnabled = !dustEnabled">
         Toggle Dust
     </button>
 </div>
 
-<!-- Theme buttons -->
-<!-- <div id="theme-controls" style="position:fixed;top:10px;right:10px;z-index:10;"> 
-    <button onclick="applyTheme('theme-newmoon')">New Moon</button>
-    <button onclick="applyTheme('theme-eclipse')">Eclipse</button>
-    <button onclick="applyTheme('theme-dawn')">Dawn</button>
-</div>
--->
-
+<!-- JS -->
 <script src="/static/js/main.js"></script>
-<script src="/static/js/cursor_trial.js"></script>
+<script src="/static/js/cursor-trail.js"></script>
 <!-- <script src="/static/js/parallax.js"></script> -->
+
 </body>
 </html>
