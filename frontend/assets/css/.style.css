@@ -3,7 +3,7 @@ body, html {
   padding: 0;
   height: 100%;
   overflow: hidden;
-  background: #0b0c1a; /* dark night sky */
+  background: #0b0c1a;
 }
 
 .sky {
@@ -12,11 +12,8 @@ body, html {
   position: relative;
 }
 
-/* Static twinkling stars */
 .star {
   position: absolute;
-  width: 2px;
-  height: 2px;
   background: white;
   border-radius: 50%;
   opacity: 0.8;
@@ -28,24 +25,23 @@ body, html {
   to { opacity: 1; }
 }
 
-/* Shooting stars */
 .shooting-star {
   position: absolute;
   width: 2px;
-  height: 80px; /* will be adjusted dynamically in JS */
-  background: linear-gradient(to top, white, rgba(255,255,255,0));
-  opacity: 0.9;
-  transform-origin: top left; /* rotate around the tip */
+  background: linear-gradient(to bottom, white, rgba(255,255,255,0));
+  transform: rotate(45deg); /* star already tilted */
+  transform-origin: top left;
   animation: shoot linear forwards;
+  opacity: 0.9;
 }
 
 @keyframes shoot {
   from {
-    transform: translate(0, 0) rotate(0deg);
+    transform: translate(0, 0);
     opacity: 1;
   }
   to {
-    transform: translate(var(--dx), var(--dy)) rotate(var(--angle));
+    transform: translate(120vw, 60vh);
     opacity: 0;
   }
 }
