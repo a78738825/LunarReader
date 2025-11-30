@@ -7,7 +7,7 @@
 * [x] Moon-glow accent around titles & UI
 * [x] Multiple dark modes (New Moon, Eclipse, Dawn)
 * [x] Floating dust particles (toggle)
-* [ ] Lunar phase-based theme slider
+* [x] Drop down with animation to change themes
 * [ ] Parallax shadow effects
 * [ ] Cursor glow trail (subtle)
 

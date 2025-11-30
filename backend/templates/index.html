@@ -4,10 +4,42 @@
     <meta charset="UTF-8">
     <title>Lunar Reader</title>
     <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="/static/css/starbutton.css">
 </head>
 <body>
 
 <canvas id="starfield"></canvas>
+
+<!-- Floating Glass Theme Dropdown -->
+<div id="theme-dropdown">
+
+    <!-- Lunar Starburst Button -->
+    <svg style="display:none;">
+      <symbol id="star-shape" viewBox="0 0 784.11 815.53">
+        <path d="M392.05 0c-20.9,210.08 -184.06,378.41 -392.05,407.78
+                207.96,29.37 371.12,197.68 392.05,407.74
+                20.93,-210.06 184.09,-378.37 392.05,-407.74
+                -207.98,-29.38 -371.16,-197.69 -392.06,-407.78z"
+              class="fil0" />
+      </symbol>
+    </svg>
+
+    <button id="theme-toggle-btn" class="star-btn">
+      Theme
+      <div class="star-1"><svg viewBox="0 0 24 24"><path class="fil0" d="M12 2l2.9 6.1L22 9.3l-5 4.8L18 21l-6-3.2L6 21l1-6.9-5-4.8 7.1-1.2z"/></svg></div>
+      <div class="star-2"><svg viewBox="0 0 24 24"><path class="fil0" d="M12 2l2.9 6.1L22 9.3l-5 4.8L18 21l-6-3.2L6 21l1-6.9-5-4.8 7.1-1.2z"/></svg></div>
+      <div class="star-3"><svg viewBox="0 0 24 24"><path class="fil0" d="M12 2l2.9 6.1L22 9.3l-5 4.8L18 21l-6-3.2L6 21l1-6.9-5-4.8 7.1-1.2z"/></svg></div>
+      <div class="star-4"><svg viewBox="0 0 24 24"><path class="fil0" d="M12 2l2.9 6.1L22 9.3l-5 4.8L18 21l-6-3.2L6 21l1-6.9-5-4.8 7.1-1.2z"/></svg></div>
+      <div class="star-5"><svg viewBox="0 0 24 24"><path class="fil0" d="M12 2l2.9 6.1L22 9.3l-5 4.8L18 21l-6-3.2L6 21l1-6.9-5-4.8 7.1-1.2z"/></svg></div>
+      <div class="star-6"><svg viewBox="0 0 24 24"><path class="fil0" d="M12 2l2.9 6.1L22 9.3l-5 4.8L18 21l-6-3.2L6 21l1-6.9-5-4.8 7.1-1.2z"/></svg></div>
+    </button>
+
+    <div id="theme-menu">
+        <div class="theme-option" data-theme="theme-newmoon">New Moon</div>
+        <div class="theme-option" data-theme="theme-eclipse">Eclipse</div>
+        <div class="theme-option" data-theme="theme-dawn">Dawn</div>
+    </div>
+</div>
 
 <!-- Title -->
 <div class="title">🌙 Lunar Reading Prototype</div>
@@ -23,11 +55,12 @@
 </div>
 
 <!-- Theme buttons -->
-<div id="theme-controls" style="position:fixed;top:10px;right:10px;z-index:10;">
+<!-- <div id="theme-controls" style="position:fixed;top:10px;right:10px;z-index:10;"> 
     <button onclick="applyTheme('theme-newmoon')">New Moon</button>
     <button onclick="applyTheme('theme-eclipse')">Eclipse</button>
     <button onclick="applyTheme('theme-dawn')">Dawn</button>
 </div>
+-->
 
 <script src="/static/js/main.js"></script>
 </body>

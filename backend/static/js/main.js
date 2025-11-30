@@ -154,3 +154,30 @@ applyTheme("theme-newmoon");
 //     currentThemeIndex = (currentThemeIndex + 1) % themes.length;
 //     applyTheme(themes[currentThemeIndex]);
 // }, 15000);
+
+
+/* ------------------------------------
+   Lunar Theme Dropdown Logic
+------------------------------------ */
+const dropdownBtn = document.getElementById("theme-toggle-btn");
+const dropdownMenu = document.getElementById("theme-menu");
+
+// Toggle open/close
+dropdownBtn.addEventListener("click", () => {
+    dropdownMenu.classList.toggle("show");
+});
+
+// Apply theme when clicked
+document.querySelectorAll(".theme-option").forEach(option => {
+    option.addEventListener("click", () => {
+        applyTheme(option.dataset.theme);
+        dropdownMenu.classList.remove("show");
+    });
+});
+
+// Close dropdown if clicking outside
+document.addEventListener("click", (e) => {
+    if (!dropdownBtn.contains(e.target) && !dropdownMenu.contains(e.target)) {
+        dropdownMenu.classList.remove("show");
+    }
+});
