@@ -1,0 +1,26 @@
+
+body {
+    margin: 0;
+    background: #0A0A12;
+    color: #EEE;
+    font-family: "Inter", sans-serif;
+}
+
+/* Title */
+.title {
+    padding: 40px;
+    text-align: center;
+    font-size: 2rem;
+    color: #A9C1FF;
+}
+
+#starfield {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    pointer-events: none;
+    background: transparent;
+}
