@@ -9,7 +9,21 @@
 
 <canvas id="starfield"></canvas>
 
+<!-- Title -->
 <div class="title">🌙 Lunar Reading Prototype</div>
+
+<!-- Demo UI buttons -->
+<div style="position:absolute; top:60%; left:50%; transform:translateX(-50%); display:flex; gap:20px;">
+    <button>Bookmark</button>
+    <button>Next Chapter</button>
+</div>
+
+<!-- Theme buttons -->
+<div id="theme-controls" style="position:fixed;top:10px;right:10px;z-index:10;">
+    <button onclick="applyTheme('theme-newmoon')">New Moon</button>
+    <button onclick="applyTheme('theme-eclipse')">Eclipse</button>
+    <button onclick="applyTheme('theme-dawn')">Dawn</button>
+</div>
 
 <script src="/static/js/main.js"></script>
 </body>

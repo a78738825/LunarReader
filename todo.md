@@ -3,8 +3,8 @@
 ### **Aesthetic/Visual**
 
 * [x] Subtle twinkling stars background
-* [ ] Lunar gradient themes
-* [ ] Moon-glow accent around titles & UI
+* [x] Lunar gradient themes
+* [x] Moon-glow accent around titles & UI
 * [ ] Multiple dark modes (New Moon, Eclipse, Dawn)
 * [ ] Floating dust particles (toggle)
 * [ ] Lunar phase-based theme slider
