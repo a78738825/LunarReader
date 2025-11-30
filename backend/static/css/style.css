@@ -26,7 +26,7 @@ html, body {
     --bg-gradient: linear-gradient(180deg, #0F182A 0%, #1A213F 25%, #2C3A57 100%);
     --text-color: #D8D0FF;
     --accent-color: #98BFFF;
-    --moon-glow: rgba(152,191,255,0.2);
+    --moon-glow: rgba(152,191,255,0.25);
 }
 
 /* Dawn */
@@ -34,7 +34,7 @@ html, body {
     --bg-gradient: linear-gradient(180deg, #1A1A28 0%, #2E2C3C 25%, #3A2C57 100%);
     --text-color: #F0E6FF;
     --accent-color: #C8C8D0;
-    --moon-glow: rgba(200,200,208,0.2);
+    --moon-glow: rgba(200,200,208,0.3);
 }
 
 /* --------------------------

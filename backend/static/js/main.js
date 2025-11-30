@@ -62,6 +62,80 @@ drawStars();
 
 
 // =======================================================
+// FLOATING DUST PARTICLES
+// =======================================================
+
+// Toggle: true = particles visible
+let dustEnabled = true;
+
+// Particle settings
+const DUST_COUNT = 100;
+let dustParticles = [];
+
+function initDust() {
+    dustParticles = [];
+    for (let i = 0; i < DUST_COUNT; i++) {
+        dustParticles.push({
+            x: Math.random() * window.innerWidth,
+            y: Math.random() * window.innerHeight,
+            r: Math.random() * 1.5 + 0.5,
+            dx: (Math.random() - 0.5) * 0.2, // horizontal drift
+            dy: (Math.random() - 0.5) * 0.2, // vertical drift
+            opacity: Math.random() * 0.3 + 0.1
+        });
+    }
+}
+
+// Draw dust particles
+function drawDust() {
+    if (!dustEnabled) return;
+
+    for (let p of dustParticles) {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255,255,255,${p.opacity})`;
+        ctx.fill();
+
+        // Move
+        p.x += p.dx;
+        p.y += p.dy;
+
+        // Wrap around edges
+        if (p.x > window.innerWidth) p.x = 0;
+        if (p.x < 0) p.x = window.innerWidth;
+        if (p.y > window.innerHeight) p.y = 0;
+        if (p.y < 0) p.y = window.innerHeight;
+    }
+}
+
+// Initialize particles
+initDust();
+
+// Modify the starfield draw loop to include dust
+function draw() {
+    ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+
+    // Draw stars
+    for (let s of stars) {
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fillStyle = colors[Math.floor(Math.random() * colors.length)].replace("OP", s.opacity);
+        ctx.fill();
+
+        s.opacity += s.dOpacity;
+        if (s.opacity > 1 || s.opacity < 0) s.dOpacity *= -1;
+    }
+
+    // Draw dust
+    drawDust();
+
+    requestAnimationFrame(draw);
+}
+
+draw();
+
+
+// =======================================================
 // THEME SWITCHER (New Moon, Eclipse, Dawn)
 // =======================================================
 const themes = ["theme-newmoon", "theme-eclipse", "theme-dawn"];

@@ -5,8 +5,8 @@
 * [x] Subtle twinkling stars background
 * [x] Lunar gradient themes
 * [x] Moon-glow accent around titles & UI
-* [ ] Multiple dark modes (New Moon, Eclipse, Dawn)
-* [ ] Floating dust particles (toggle)
+* [x] Multiple dark modes (New Moon, Eclipse, Dawn)
+* [x] Floating dust particles (toggle)
 * [ ] Lunar phase-based theme slider
 * [ ] Parallax shadow effects
 * [ ] Cursor glow trail (subtle)
