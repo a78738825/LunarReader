@@ -9,7 +9,7 @@
 * [x] Floating dust particles (toggle)
 * [x] Drop down with animation to change themes
 * [ ] Parallax shadow effects
-* [ ] Cursor glow trail (subtle)
+* [x] Cursor glow trail (subtle)
 
 ### **Reading UX**
 

@@ -5,6 +5,9 @@
     <title>Lunar Reader</title>
     <link rel="stylesheet" href="/static/css/style.css">
     <link rel="stylesheet" href="/static/css/starbutton.css">
+    <link rel="stylesheet" href="/static/css/cursor_trial.css">
+    <link rel="stylesheet" href="/static/css/nebula_glow.css">
+    <!-- <link rel="stylesheet" href="/static/css/parallax.css"> -->
 </head>
 <body>
 
@@ -13,16 +16,15 @@
 <!-- Floating Glass Theme Dropdown -->
 <div id="theme-dropdown">
 
-    <!-- Lunar Starburst Button -->
-    <svg style="display:none;">
-      <symbol id="star-shape" viewBox="0 0 784.11 815.53">
-        <path d="M392.05 0c-20.9,210.08 -184.06,378.41 -392.05,407.78
-                207.96,29.37 371.12,197.68 392.05,407.74
-                20.93,-210.06 184.09,-378.37 392.05,-407.74
-                -207.98,-29.38 -371.16,-197.69 -392.06,-407.78z"
-              class="fil0" />
-      </symbol>
-    </svg>
+    <!-- Cursor Trail Toggle -->
+    <label class="cursor-toggle container">
+      <input type="checkbox" id="cursor-trail-toggle" />
+      <div class="checkbox-wrapper">
+        <div class="checkmark"></div>
+        <div class="nebula-glow"></div>
+        <div class="sparkle-container"></div>
+      </div>
+    </label>
 
     <button id="theme-toggle-btn" class="star-btn">
       Theme
@@ -63,5 +65,7 @@
 -->
 
 <script src="/static/js/main.js"></script>
+<script src="/static/js/cursor_trial.js"></script>
+<!-- <script src="/static/js/parallax.js"></script> -->
 </body>
 </html>

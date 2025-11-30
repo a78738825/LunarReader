@@ -190,6 +190,22 @@ button:hover {
 }
 
 
+/* ------------------------------------
+   Small modification for Nebula toggle
+------------------------------------ */
+/* Layout inside theme dropdown zone */
+#theme-dropdown {
+    display: flex;
+    align-items: center;
+    gap: 14px; /* spacing between toggle + theme button */
+}
+
+/* Resize toggle slightly for navbar aesthetics */
+.cursor-toggle.container {
+    transform: scale(0.75);
+}
+
+
 /* --------------------------
    Theme buttons (temporary)
 -------------------------- */

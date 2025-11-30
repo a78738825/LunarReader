@@ -1,0 +1,11 @@
+/* NOT GONNA BE USING THIS TEXT ANIMATION */
+
+/* ------------------------------------
+   Parallax Shadow Effect
+------------------------------------ */
+.parallax {
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+    will-change: transform, box-shadow;
+    transform-style: preserve-3d;
+    z-index: 10;
+}
