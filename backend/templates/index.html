@@ -5,12 +5,12 @@
     <title>Lunar Reader</title>
 
     <!-- CSS -->
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/static/css/style.css">
     <link rel="stylesheet" href="/static/css/navbar.css">
-    <link rel="stylesheet" href="/static/css/starbutton.css">
     <link rel="stylesheet" href="/static/css/cursor-trail.css">
     <link rel="stylesheet" href="/static/css/nebula-glow.css">
-    <!-- <link rel="stylesheet" href="/static/css/parallax.css"> -->
+    <link rel="stylesheet" href="/static/css/theme-dropdown.css">
 </head>
 
 <body>
@@ -30,18 +30,9 @@
         </label>
 
         <div id="theme-dropdown">
-          <!-- Animated Theme Button (from Uiverse, inside navbar) -->
-          <button id="theme-toggle-btn" class="star-btn">
-              Theme
-              <div class="star-1"><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.1L22 9.3l-5 4.8L18 21l-6-3.2L6 21l1-6.9-5-4.8 7.1-1.2z"/></svg></div>
-              <div class="star-2"><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.1L22 9.3l-5 4.8L18 21l-6-3.2L6 21l1-6.9-5-4.8 7.1-1.2z"/></svg></div>
-              <div class="star-3"><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.1L22 9.3l-5 4.8L18 21l-6-3.2L6 21l1-6.9-5-4.8z"/></svg></div>
-              <div class="star-4"><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.1L22 9.3l-5 4.8L18 21l-6-3.2L6 21l1-6.9-5-4.8z"/></svg></div>
-              <div class="star-5"><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.1L22 9.3l-5 4.8L18 21l-6-3.2L6 21l1-6.9-5-4.8z"/></svg></div>
-              <div class="star-6"><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.1L22 9.3l-5 4.8L18 21l-6-3.2L6 21l1-6.9-5-4.8z"/></svg></div>
-          </button>
+          <button id="theme-toggle-btn" class="theme-btn-ui">Themes ▼</button>
 
-          <!-- Hidden Theme Menu -->
+         <!-- Hidden Theme Menu -->
           <div id="theme-menu">
               <div class="theme-option" data-theme="theme-newmoon">New Moon</div>
               <div class="theme-option" data-theme="theme-eclipse">Eclipse</div>
@@ -52,6 +43,7 @@
     </div>
 
     <div class="nav-right">
+        <button onclick="dustEnabled = !dustEnabled" class="nav-btn" id="dust-toggle-btn" title="Toggle Floating Dust">✨</button>
         <button class="nav-btn">📚</button>
         <button class="nav-btn">⚙️</button>
     </div>
@@ -69,17 +61,11 @@
             display:flex; gap:20px;">
     <button>Bookmark</button>
     <button>Next Chapter</button>
-
-    <!-- Floating Dust Toggle -->
-    <button onclick="dustEnabled = !dustEnabled">
-        Toggle Dust
-    </button>
 </div>
 
 <!-- JS -->
 <script src="/static/js/main.js"></script>
 <script src="/static/js/cursor-trail.js"></script>
-<!-- <script src="/static/js/parallax.js"></script> -->
 
 </body>
 </html>
